@@ -2,20 +2,19 @@ pub fn annotate(garden: &[&str]) -> Vec<String> {
     if garden.is_empty() {
         return vec![];
     }
-    
-    let r = garden.len();
-    let c = garden[0].len();
-    let mut result = Vec::with_capacity(r);
-    for ri in 0..r {
+
+    let rows = garden.len();
+    let mut result = Vec::with_capacity(rows);
+    for ri in 0..rows {
         let prev = (ri > 0).then(|| garden[ri - 1].as_bytes());
         let cur  = garden[ri].as_bytes();
-        let next = (ri + 1 < r).then(|| garden[ri + 1].as_bytes());
+        let next = (ri + 1 < rows).then(|| garden[ri + 1].as_bytes());
 
         let line: Vec<u8> = cur.iter().enumerate().map(|(ci, &ch)| {
             if ch == b'*' {
                 ch
             } else {
-                let n = count_neighbors([prev, Some(cur), next], ci, c);
+                let n = count_neighbors([prev, Some(cur), next], ci, cur.len());
                 if n == 0 { b' ' } else { b'0' + n }
             }
         }).collect();
