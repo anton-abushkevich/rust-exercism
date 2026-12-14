@@ -42,6 +42,7 @@ pub mod medium {
     pub mod diamond;
     pub mod dot_dsl;
     pub mod fizzy;
+    pub mod flower_field;
     pub mod grade_school;
     pub mod grep;
     pub mod hamming;
