@@ -14,7 +14,7 @@ pub fn encode_random(s: &str) -> (String, String) {
 
     let mut rng = rand::rng();
     let key: String = (0..100)
-        .map(|_| (rng.random_range(b'a'..=b'z') as char))
+        .map(|_| rng.random_range(b'a'..=b'z') as char)
         .collect();
 
     let encoded = codec(key.as_str(), s, shift_fwd).unwrap();
